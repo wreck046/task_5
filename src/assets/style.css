@@ -9,18 +9,53 @@
   transition: 0.3s ease;
 }
 
-.men-section {
+.men-section,
+.men-section .buy {
   background: #002772;
+  border-color: #002772;
   color: white;
 }
 
-.women-section {
+.men-section .next {
+  background-color: transparent;
+  border-color: #002772;
+  color: #002772;
+}
+
+.women-section,
+.women-section .buy {
   background: #720060;
+  border-color: #720060;
   color: white;
 }
 
-.unavailable-section {
+.women-section .next {
+  background-color: transparent;
+  border-color: #720060;
+  color: #720060;
+}
+
+.unavailable-section .next {
+  background-color: #6c757d; /* abu-abu */
+  color: white;
+}
+
+.men-section .buy:hover,
+.men-section .next:hover {
+  background-color: #0043c0; /* lebih terang */
+  color: white;
+}
+
+.women-section .buy:hover,
+.women-section .next:hover {
+  background-color: #c300a6; /* lebih terang */
+  color: white;
+}
+
+.unavailable-section,
+.unavailable-section .next {
   background: #999;
+  border-color: #999;
   color: white;
 }
 
@@ -36,7 +71,7 @@
 }
 
 .product-image {
-  width: 350px;
+  width: 300px;
   object-fit: contain;
 }
 
@@ -52,11 +87,13 @@
   color: #000000;
 }
 
-.title-mens {
+.title-mens,
+.men-section .price {
   color: #002772;
 }
 
-.title-womens {
+.title-womens,
+.women-section .price {
   color: #720060;
 }
 
@@ -77,6 +114,7 @@
 .description {
   line-height: 1.6;
   margin-bottom: 30px;
+  padding-bottom: auto;
   text-align: left;
   color: #000000;
 }
@@ -95,6 +133,16 @@
   margin: 15px 0;
 }
 
+.men-section .dots .dot.active {
+  background-color: #002772;
+  border-color: #002772;
+}
+
+.women-section .dots .dot.active {
+  background-color: #720060;
+  border-color: #720060;
+}
+
 .dots {
   display: flex;
   gap: 6px;
@@ -105,6 +153,14 @@
   height: 12px;
   border-radius: 50%;
   border: 2px solid #7b1e6a;
+}
+
+.men-section .dot {
+  border-color: #002772;
+}
+
+.women-section .dot {
+  border-color: #720060;
 }
 
 .dot.active {
@@ -119,7 +175,6 @@
   font-weight: bold;
   text-align: left;
   margin-bottom: 20px;
-  color: #7b1e6a;
 }
 
 .buttons {
@@ -147,11 +202,6 @@
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-}
-
-.product-image {
-  width: 250px;
-  object-fit: contain;
 }
 
 /* Details */
@@ -200,7 +250,9 @@ button:hover {
 
 .card {
   width: 1100px;
+  height: 500px;
   background: #f5f5f5;
+  align-content: center;
   border-radius: 20px;
   padding: 60px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
